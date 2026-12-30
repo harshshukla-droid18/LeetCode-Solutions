@@ -1,0 +1,45 @@
+import java.util.*;
+
+class Solution {
+
+    public List<List<Integer>> allPathsSourceTarget(int[][] graph) {
+
+        List<List<Integer>> result = new ArrayList<>();
+
+        List<Integer> path = new ArrayList<>();
+
+        // Starting node
+        path.add(0);
+
+        dfs(0, graph, path, result);
+
+        return result;
+    }
+
+    private void dfs(
+        int node,
+        int[][] graph,
+        List<Integer> path,
+        List<List<Integer>> result
+    ) {
+
+        // Destination reached
+        if (node == graph.length - 1) {
+
+            result.add(new ArrayList<>(path));
+
+            return;
+        }
+
+        // Explore all neighbours
+        for (int neighbour : graph[node]) {
+
+            path.add(neighbour);
+
+            dfs(neighbour, graph, path, result);
+
+            // Backtracking
+            path.remove(path.size() - 1);
+        }
+    }
+}
